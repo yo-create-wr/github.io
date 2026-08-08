@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#08090d"/><stop offset="1" stop-color="#141829"/></linearGradient>
+    <linearGradient id="tx" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#ffffff"/><stop offset=".58" stop-color="#e8c784"/><stop offset="1" stop-color="#9bc9ff"/></linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="150" cy="130" r="260" fill="#6f55d8" opacity=".10"/>
+  <circle cx="1080" cy="390" r="330" fill="#508fdc" opacity=".09"/>
+  <text x="90" y="110" fill="#aeb2c2" font-family="Arial,sans-serif" font-size="24" letter-spacing="8">YO CREATE</text>
+  <text x="90" y="310" fill="url(#tx)" font-family="Arial,'Noto Sans JP',sans-serif" font-weight="700" font-size="92">自分を知る。</text>
+  <text x="90" y="415" fill="url(#tx)" font-family="Arial,'Noto Sans JP',sans-serif" font-weight="700" font-size="92">今日を選ぶ。</text>
+  <text x="94" y="515" fill="#aeb2c2" font-family="Arial,'Noto Sans JP',sans-serif" font-size="28">Quick Tarot  ·  妖怪診断</text>
+</svg>

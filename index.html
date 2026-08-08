@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0b10" />
+  <title>YO CREATE｜タロットと妖怪診断</title>
+  <meta name="description" content="YO CREATEは、タロットカードからのアドバイスと、12問でわかる妖怪タイプ診断を無料・登録不要で楽しめるWebサイトです。" />
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="https://yo-create-wr.github.io/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="YO CREATE｜タロットと妖怪診断" />
+  <meta property="og:description" content="カードから今の自分を見つめる。質問から自分の傾向を知る。2つの無料Webコンテンツ。" />
+  <meta property="og:url" content="https://yo-create-wr.github.io/" />
+  <meta property="og:image" content="https://yo-create-wr.github.io/og-image.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-MX019B8LQH"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-MX019B8LQH');
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "YO CREATE",
+    "url": "https://yo-create-wr.github.io/",
+    "description": "タロットカードからのアドバイスと妖怪タイプ診断を楽しめるWebサイト"
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg:#08090d;
+      --bg2:#10121a;
+      --panel:rgba(255,255,255,.055);
+      --panel-strong:rgba(255,255,255,.085);
+      --line:rgba(255,255,255,.13);
+      --text:#f6f7fb;
+      --muted:#aeb2c2;
+      --soft:#7f8497;
+      --accent:#e8c784;
+      --accent2:#9bc9ff;
+      --radius:30px;
+      --shadow:0 24px 80px rgba(0,0,0,.32);
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;background:var(--bg)}
+    body{
+      margin:0;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 12% 16%,rgba(126,94,255,.13),transparent 28%),
+        radial-gradient(circle at 87% 22%,rgba(54,139,255,.12),transparent 26%),
+        radial-gradient(circle at 50% 100%,rgba(232,199,132,.08),transparent 34%),
+        linear-gradient(180deg,#07080c 0%,#0b0d13 44%,#08090d 100%);
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+      -webkit-font-smoothing:antialiased;
+      min-height:100vh;
+      overflow-x:hidden;
+    }
+
+    a{color:inherit;text-decoration:none}
+    button,a{-webkit-tap-highlight-color:transparent}
+
+    .noise{
+      position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.018;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
+    }
+
+    .orb{position:fixed;border-radius:50%;filter:blur(10px);pointer-events:none;opacity:.6;z-index:0}
+    .orb.one{width:260px;height:260px;left:-90px;top:18vh;background:radial-gradient(circle,rgba(125,93,255,.23),transparent 68%);animation:drift1 11s ease-in-out infinite alternate}
+    .orb.two{width:320px;height:320px;right:-100px;top:46vh;background:radial-gradient(circle,rgba(89,166,255,.18),transparent 68%);animation:drift2 14s ease-in-out infinite alternate}
+    .orb.three{width:220px;height:220px;left:38%;bottom:-90px;background:radial-gradient(circle,rgba(240,204,135,.13),transparent 68%);animation:drift3 13s ease-in-out infinite alternate}
+
+    @keyframes drift1{to{transform:translate(80px,55px) scale(1.13)}}
+    @keyframes drift2{to{transform:translate(-70px,-70px) scale(.94)}}
+    @keyframes drift3{to{transform:translate(70px,-40px) scale(1.14)}}
+
+    .wrap{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:0 28px}
+
+    header{
+      height:82px;display:flex;align-items:center;justify-content:space-between;
+      position:relative;z-index:5;
+    }
+    .brand{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:750;letter-spacing:.2em}
+    .brand-mark{width:28px;height:28px;border:1px solid rgba(255,255,255,.24);border-radius:9px;position:relative;box-shadow:inset 0 0 20px rgba(255,255,255,.04)}
+    .brand-mark:before,.brand-mark:after{content:"";position:absolute;left:50%;top:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:99px;transform:translate(-50%,-50%)}
+    .brand-mark:before{width:12px;height:2px}
+    .brand-mark:after{width:2px;height:12px}
+    .header-link{font-size:12px;color:var(--muted);border-bottom:1px solid transparent;padding:8px 0;transition:.25s}
+    .header-link:hover{color:#fff;border-color:rgba(255,255,255,.35)}
+
+    .hero{
+      min-height:720px;display:grid;align-items:center;padding:88px 0 100px;text-align:center;
+    }
+    .eyebrow{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#c2c6d2;margin-bottom:28px;opacity:0;animation:rise .9s .08s forwards}
+    h1{font-size:clamp(52px,9vw,110px);letter-spacing:-.055em;line-height:.9;margin:0;font-weight:760;opacity:0;animation:rise 1.05s .16s forwards}
+    .hero-grad{display:block;background:linear-gradient(100deg,#fff 18%,#e6d5b5 45%,#a8cfff 78%,#fff 98%);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:180% 100%;animation:rise 1.05s .16s forwards,shimmer 8s 1.2s ease-in-out infinite alternate}
+    @keyframes shimmer{to{background-position:100% 0}}
+    .hero-copy{max-width:680px;margin:34px auto 0;color:var(--muted);font-size:clamp(16px,2vw,20px);line-height:2;letter-spacing:.03em;opacity:0;animation:rise 1s .28s forwards}
+    .hero-meta{margin-top:38px;display:flex;gap:18px;justify-content:center;align-items:center;color:#8d92a3;font-size:11px;letter-spacing:.13em;opacity:0;animation:rise 1s .4s forwards}
+    .dot{width:3px;height:3px;border-radius:50%;background:#d9bc83;box-shadow:0 0 10px #d9bc83}
+    @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+
+    .scroll-indicator{margin:54px auto 0;width:28px;height:46px;border:1px solid rgba(255,255,255,.19);border-radius:18px;display:flex;justify-content:center;padding-top:8px;opacity:.6}
+    .scroll-indicator i{display:block;width:3px;height:8px;border-radius:3px;background:#fff;animation:scrollDot 1.8s ease-in-out infinite}
+    @keyframes scrollDot{0%{transform:translateY(0);opacity:.2}40%{opacity:1}80%,100%{transform:translateY(17px);opacity:0}}
+
+    .section{padding:50px 0 150px}
+    .section-head{max-width:720px;margin-bottom:52px}
+    .section-kicker{color:#9da2b2;font-size:11px;letter-spacing:.22em;text-transform:uppercase;margin-bottom:14px}
+    .section-title{font-size:clamp(34px,5vw,58px);letter-spacing:-.045em;line-height:1.08;margin:0 0 18px}
+    .section-desc{color:var(--muted);font-size:15px;line-height:1.9;margin:0}
+
+    .services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+    .service{
+      position:relative;min-height:530px;border:1px solid var(--line);border-radius:var(--radius);
+      overflow:hidden;background:linear-gradient(155deg,rgba(255,255,255,.074),rgba(255,255,255,.025));
+      box-shadow:var(--shadow);transition:transform .45s cubic-bezier(.2,.8,.2,1),border-color .35s,background .35s;
+      isolation:isolate;
+    }
+    .service:hover{transform:translateY(-8px);border-color:rgba(255,255,255,.25);background:linear-gradient(155deg,rgba(255,255,255,.095),rgba(255,255,255,.03))}
+    .service:focus-visible{outline:2px solid #fff;outline-offset:4px}
+    .service-inner{height:100%;padding:44px;display:flex;flex-direction:column;position:relative;z-index:2}
+    .service-num{font-size:11px;color:#8f94a5;letter-spacing:.18em}
+    .service-art{height:210px;display:grid;place-items:center;position:relative;margin:4px 0 10px}
+    .service h3{font-size:clamp(30px,4vw,46px);margin:0 0 16px;letter-spacing:-.04em}
+    .service p{margin:0;color:var(--muted);line-height:1.9;font-size:14px;max-width:470px}
+    .service-cta{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:30px;font-size:13px;font-weight:700}
+    .arrow{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.16);display:grid;place-items:center;transition:.35s}
+    .service:hover .arrow{transform:translateX(5px);background:#fff;color:#0a0b10;border-color:#fff}
+
+    .tarot-stack{width:124px;height:176px;position:relative;transform:rotate(-3deg);transition:.5s}
+    .tarot-stack span{position:absolute;inset:0;border-radius:14px;border:1px solid rgba(255,255,255,.32);background:linear-gradient(145deg,#2c2845,#151620 62%,#24263a);box-shadow:0 18px 50px rgba(0,0,0,.32)}
+    .tarot-stack span:nth-child(1){transform:translate(-26px,10px) rotate(-11deg);opacity:.5}
+    .tarot-stack span:nth-child(2){transform:translate(24px,12px) rotate(10deg);opacity:.62}
+    .tarot-stack span:nth-child(3):after{content:"✦";position:absolute;inset:0;display:grid;place-items:center;font-size:37px;color:#e4c987;text-shadow:0 0 24px rgba(228,201,135,.38)}
+    .service:hover .tarot-stack{transform:rotate(1deg) translateY(-7px) scale(1.04)}
+
+    .yokai-face{width:172px;height:172px;border-radius:50%;position:relative;background:radial-gradient(circle at 50% 42%,rgba(255,255,255,.11),rgba(127,170,255,.08) 55%,transparent 72%);display:grid;place-items:center;transition:.5s}
+    .yokai-face:before{content:"妖";width:112px;height:112px;border-radius:38% 62% 45% 55%;display:grid;place-items:center;font-family:serif;font-weight:700;font-size:54px;color:#dbeaff;background:linear-gradient(145deg,#32475c,#1b222c);border:1px solid rgba(255,255,255,.2);box-shadow:0 18px 55px rgba(63,137,230,.15);animation:floatY 3.8s ease-in-out infinite}
+    .yokai-face:after{content:"";position:absolute;inset:14px;border:1px dashed rgba(164,202,255,.18);border-radius:50%;animation:spin 18s linear infinite}
+    @keyframes floatY{50%{transform:translateY(-8px) rotate(2deg)}}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .service:hover .yokai-face{transform:scale(1.05)}
+
+    .principles{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+    .principle{background:#0c0e14;padding:34px 30px;min-height:180px}
+    .principle strong{font-size:18px;display:block;margin-bottom:12px}
+    .principle p{margin:0;color:var(--muted);font-size:13px;line-height:1.9}
+
+    .footer{padding:30px 0 52px;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;gap:30px;align-items:center;color:#7f8495;font-size:11px}
+    .footer-links{display:flex;gap:22px}
+    .footer a:hover{color:#fff}
+
+    .reveal{opacity:0;transform:translateY(36px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+    .reveal.show{opacity:1;transform:none}
+
+    @media(max-width:800px){
+      .wrap{padding:0 18px}
+      header{height:72px}
+      .hero{min-height:650px;padding:70px 0 78px}
+      .hero-copy{font-size:15px;max-width:530px}
+      .hero-meta{gap:12px;font-size:10px}
+      .services{grid-template-columns:1fr}
+      .service{min-height:470px}
+      .service-inner{padding:32px 26px}
+      .service-art{height:176px}
+      .principles{grid-template-columns:1fr}
+      .principle{min-height:0}
+      .section{padding-bottom:100px}
+      .footer{align-items:flex-start;flex-direction:column-reverse}
+    }
+
+    @media(max-width:460px){
+      h1{font-size:50px}
+      .hero-meta{flex-wrap:wrap;max-width:300px;margin-left:auto;margin-right:auto}
+      .service{border-radius:24px}
+      .section-title{font-size:34px}
+    }
+
+    @media(prefers-reduced-motion:reduce){
+      *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+      .eyebrow,h1,.hero-copy,.hero-meta,.reveal{opacity:1;transform:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="orb one" aria-hidden="true"></div>
+  <div class="orb two" aria-hidden="true"></div>
+  <div class="orb three" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <header>
+      <a class="brand" href="/" aria-label="YO CREATE ホーム">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>YO CREATE</span>
+      </a>
+      <a class="header-link" href="https://x.com/douyoh" target="_blank" rel="noopener noreferrer">CONTACT</a>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div>
+          <div class="eyebrow">Small discoveries for everyday life</div>
+          <h1 id="hero-title"><span class="hero-grad">自分を知る。<br>今日を選ぶ。</span></h1>
+          <p class="hero-copy">カードから今の気持ちを整理する。質問から自分の傾向を知る。<br>毎日に小さな気づきを届ける、2つのWebコンテンツです。</p>
+          <div class="hero-meta" aria-label="サイト情報">
+            <span>無料</span><span class="dot" aria-hidden="true"></span><span>登録不要</span><span class="dot" aria-hidden="true"></span><span>スマートフォン対応</span>
+          </div>
+          <a class="scroll-indicator" href="#services" aria-label="サービスを見る"><i></i></a>
+        </div>
+      </section>
+
+      <section class="section" id="services" aria-labelledby="services-title">
+        <div class="section-head reveal">
+          <div class="section-kicker">Choose your experience</div>
+          <h2 class="section-title" id="services-title">今のあなたに合う方を。</h2>
+          <p class="section-desc">目的の違う2つのコンテンツを、それぞれ独立した世界観で楽しめます。</p>
+        </div>
+
+        <div class="services">
+          <a class="service reveal" href="/quick-tarot/" data-service="quick-tarot" aria-label="エブリデイ クイックタロットを開く">
+            <div class="service-inner">
+              <span class="service-num">01 / CARD ADVICE</span>
+              <div class="service-art" aria-hidden="true">
+                <div class="tarot-stack"><span></span><span></span><span></span></div>
+              </div>
+              <h3>エブリデイ<br>クイックタロット</h3>
+              <p>恋愛、仕事、健康など、今気になっていることを78枚のタロットカードを使って整理し、3枚のカードからアドバイスを受け取ります。</p>
+              <div class="service-cta"><span>カードを引く</span><span class="arrow">→</span></div>
+            </div>
+          </a>
+
+          <a class="service reveal" href="/yokai-shindan/" data-service="yokai-shindan" aria-label="妖怪診断を開く">
+            <div class="service-inner">
+              <span class="service-num">02 / PERSONALITY CHECK</span>
+              <div class="service-art" aria-hidden="true">
+                <div class="yokai-face"></div>
+              </div>
+              <h3>妖怪診断</h3>
+              <p>12の質問から、あなたの考え方や行動の傾向に近い妖怪タイプを診断。強みや注意点を知り、日々に役立つ行動アドバイスを受け取れます。</p>
+              <div class="service-cta"><span>12問で診断する</span><span class="arrow">→</span></div>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="about-title">
+        <div class="section-head reveal">
+          <div class="section-kicker">Simple by design</div>
+          <h2 class="section-title" id="about-title">気軽に使えることを、<br>大切にしています。</h2>
+        </div>
+        <div class="principles reveal">
+          <div class="principle">
+            <strong>登録不要</strong>
+            <p>アカウント作成なしですぐに利用できます。必要な記録は、それぞれのサービス仕様に応じて端末内に保存されます。</p>
+          </div>
+          <div class="principle">
+            <strong>短時間で完了</strong>
+            <p>長い入力や複雑な操作を避け、スマートフォンでも気軽に最後まで体験できる設計にしています。</p>
+          </div>
+          <div class="principle">
+            <strong>日常に使える</strong>
+            <p>結果を見るだけで終わらず、自分を振り返ったり、次の行動を考えたりする小さなきっかけを届けます。</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>© 2026 YO CREATE</span>
+      <div class="footer-links">
+        <a href="/quick-tarot/">QUICK TAROT</a>
+        <a href="/yokai-shindan/">YOKAI SHINDAN</a>
+        <a href="https://x.com/douyoh" target="_blank" rel="noopener noreferrer">CONTACT</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const revealEls = [...document.querySelectorAll('.reveal')];
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => observer.observe(el));
+
+    document.querySelectorAll('[data-service]').forEach(link => {
+      link.addEventListener('click', () => {
+        if (typeof gtag === 'function') {
+          gtag('event', 'select_content', {
+            content_type: 'service',
+            item_id: link.dataset.service
+          });
+        }
+      });
+    });
+
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const cards = [...document.querySelectorAll('.service')];
+      cards.forEach(card => {
+        card.addEventListener('pointermove', e => {
+          if (window.innerWidth < 801) return;
+          const r = card.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width - .5;
+          const y = (e.clientY - r.top) / r.height - .5;
+          card.style.transform = `perspective(1000px) translateY(-8px) rotateX(${(-y*2.2).toFixed(2)}deg) rotateY(${(x*2.2).toFixed(2)}deg)`;
+        });
+        card.addEventListener('pointerleave', () => card.style.transform = '');
+      });
+    }
+  </script>
+</body>
+</html>
