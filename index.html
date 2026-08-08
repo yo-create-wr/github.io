@@ -59,7 +59,22 @@
     }
     @media(max-width:420px){.visual{height:235px}h1{font-size:23px}.body{grid-template-columns:1fr auto}.go{width:42px;height:42px}}
     @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.card,.visual img,.go{transition:none!important}}
-  </style>
+  
+  /* Keep the full four-yokai lineup visible */
+  .service-card img,
+  .service-visual img,
+  .service-image,
+  img[src*="yokai-portal.webp"] {
+    object-fit: contain !important;
+    object-position: center !important;
+  }
+  img[src*="yokai-portal.webp"] {
+    width: 100% !important;
+    height: 100% !important;
+    transform: scale(0.92);
+  }
+
+</style>
 </head>
 <body>
   <div class="page">
