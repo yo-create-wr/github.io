@@ -1,3 +1,78 @@
 
 :root{--bg:#090b10;--panel:#10131a;--line:rgba(255,255,255,.10);--text:#f5f4f1;--muted:#a6aab4;--gold:#dfc483;--violet:#8270c8;--green:#6eae75;--r:24px}
 *{box-sizing:border-box}html{background:var(--bg);scroll-behavior:smooth}body{margin:0;color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Yu Gothic",Meiryo,sans-serif;background:radial-gradient(circle at 50% -5%,rgba(91,78,143,.14),transparent 34%),#090b10;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}.site{width:min(920px,calc(100% - 36px));margin:auto}.topbar{height:88px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.06)}.brand{font-family:Georgia,"Times New Roman",serif;font-size:24px;letter-spacing:.12em}.portal-link{font-size:11px;letter-spacing:.12em;color:var(--muted);border:1px solid var(--line);padding:10px 14px;border-radius:999px;transition:.25s}.portal-link:hover{color:#fff;border-color:rgba(255,255,255,.28)}main{padding:54px 0 70px}.crumbs{font-size:11px;color:#747985;display:flex;gap:8px;flex-wrap:wrap;margin-bottom:34px}.crumbs a:hover{color:#fff}.kicker{font-size:11px;letter-spacing:.18em;color:var(--gold);font-weight:700;margin-bottom:12px}.hero h1{font-size:clamp(36px,8vw,64px);line-height:1.06;letter-spacing:-.045em;margin:0}.hero .en{display:block;color:#747985;font-family:Georgia,"Times New Roman",serif;font-size:.37em;letter-spacing:.08em;margin-top:13px;font-weight:400}.lead{font-size:17px;line-height:1.95;color:#c8c9ce;max-width:720px;margin:26px 0 0}.rule{height:1px;background:var(--line);margin:48px 0}.article{max-width:760px}.article section{margin:0 0 44px}.article h2{font-size:21px;margin:0 0 14px;letter-spacing:-.02em}.article p{font-size:15px;line-height:2;color:#c9cad0;margin:0}.note{border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.035);padding:21px 22px}.note strong{display:block;color:#f1dfaf;font-size:13px;margin-bottom:8px}.cta{margin-top:52px;border-radius:26px;border:1px solid rgba(255,255,255,.13);padding:28px;background:linear-gradient(135deg,rgba(109,87,169,.18),rgba(255,255,255,.025));display:flex;align-items:center;justify-content:space-between;gap:24px;transition:.3s}.cta:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.25)}.cta small{display:block;color:#8f94a0;font-size:11px;letter-spacing:.12em;margin-bottom:7px}.cta strong{font-size:20px}.arrow{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#f3f0e8;color:#111;font-size:20px;flex:0 0 auto}.related{margin-top:54px}.related h2{font-size:15px;color:#bbbfc8}.related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.related-grid a{border:1px solid var(--line);border-radius:16px;padding:16px;color:#c9ccd3;font-size:13px;line-height:1.5;transition:.25s}.related-grid a:hover{background:rgba(255,255,255,.055);color:#fff}footer{border-top:1px solid rgba(255,255,255,.07);min-height:80px;display:flex;align-items:center;justify-content:space-between;gap:20px;color:#6e7380;font-size:11px}.footer-links{display:flex;gap:18px;flex-wrap:wrap}.footer-links a:hover{color:#fff}.index-hero{padding-bottom:18px}.index-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:34px}.index-card{border:1px solid var(--line);border-radius:20px;padding:22px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;transition:.3s;background:rgba(255,255,255,.025)}.index-card:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.24);background:rgba(255,255,255,.045)}.index-card .num{font:12px Georgia,serif;color:#777d88}.index-card h2{font-size:20px;margin:26px 0 4px}.index-card p{font-size:12px;line-height:1.7;color:#8e939e;margin:0}.legal h1{font-size:40px}.legal h2{margin-top:36px}.legal p,.legal li{color:#c1c4cc;line-height:1.9;font-size:14px}@media(max-width:640px){.site{width:min(100% - 24px,920px)}.topbar{height:76px}.brand{font-size:20px}main{padding:38px 0 54px}.hero h1{font-size:38px}.lead{font-size:15px}.rule{margin:38px 0}.index-grid,.related-grid{grid-template-columns:1fr}.cta{padding:22px}.cta strong{font-size:17px}footer{align-items:flex-start;flex-direction:column;padding:22px 0}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+
+/* Guide imagery */
+.index-card.has-image{
+  min-height:176px;
+  display:grid;
+  grid-template-columns:112px 1fr;
+  gap:20px;
+  align-items:center;
+  justify-content:initial;
+}
+.index-card.has-image .index-copy{min-width:0}
+.index-card.has-image .num{display:block;margin-bottom:8px}
+.index-card.has-image h2{margin:0 0 5px}
+.index-thumb{
+  width:112px;
+  height:136px;
+  display:block;
+  object-fit:contain;
+  object-position:center;
+  border-radius:15px;
+  background:rgba(0,0,0,.22);
+  transition:transform .35s ease,filter .35s ease;
+}
+.index-card:hover .index-thumb{transform:translateY(-3px) scale(1.025);filter:brightness(1.06)}
+.tarot-thumb{height:148px}
+.yokai-thumb{height:118px;background:rgba(255,255,255,.025)}
+.media-hero{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 250px;
+  gap:52px;
+  align-items:center;
+}
+.hero-copy{min-width:0}
+.hero-media{
+  margin:0;
+  min-height:310px;
+  border:1px solid var(--line);
+  border-radius:26px;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 50% 40%,rgba(130,112,200,.13),transparent 60%),
+    rgba(255,255,255,.018);
+}
+.hero-media img{
+  display:block;
+  max-width:88%;
+  max-height:360px;
+  width:auto;
+  height:auto;
+  object-fit:contain;
+  filter:drop-shadow(0 18px 28px rgba(0,0,0,.28));
+}
+.hero-media.yokai-media img{max-width:84%;max-height:270px}
+.hero-media.tarot-media img{max-width:78%;max-height:390px;border-radius:11px}
+.hero-media.three-card-media img{max-width:94%;max-height:290px}
+@media(max-width:760px){
+  .media-hero{grid-template-columns:1fr;gap:28px}
+  .hero-media{min-height:280px}
+}
+@media(max-width:640px){
+  .index-card.has-image{
+    grid-template-columns:88px 1fr;
+    min-height:142px;
+    gap:15px;
+    padding:16px;
+  }
+  .index-thumb{width:88px;height:102px;border-radius:12px}
+  .tarot-thumb{height:116px}
+  .yokai-thumb{height:94px}
+  .hero-media{min-height:250px;border-radius:20px}
+  .hero-media.tarot-media img{max-height:330px}
+}
