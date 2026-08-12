@@ -1,21 +1,21 @@
-# YO CREATE 総合トップ（コンパクト版）
+# YO CREATE Portal - Phase 1
 
-GitHub Pages のユーザーサイト `https://yo-create-wr.github.io/` 用です。
+ポータルを「Web体験 + 読みもの」の構造へ拡張した第一段階版です。
 
-- `index.html`
-- `assets/tarot-portal.webp`
-- `assets/yokai-portal.webp`
-- `favicon.svg`
-- `og-image.svg`
+## 含まれるもの
+- ポータルトップ（日本語/英語切替を維持）
+- 妖怪12体の解説ページ + 一覧
+- 大アルカナ22枚の解説ページ + 一覧
+- タロット3枚引き解説
+- About / Privacy / Disclaimer
+- sitemap.xml / robots.txt
+- GA4イベント
+- 妖怪診断への統合済みindex候補
+- クイックタロット用統合スニペット
+- コンテンツ管理CSV
 
-リポジトリ名を `yo-create-wr.github.io` として、これらを直下へ配置してください。
+## ディレクトリ
+`guides/yokai/` と `guides/tarot/` が読みもの本体です。
 
-
-## v2
-妖怪診断のポータル画像を、添付素材の河童・唐傘小僧・ろくろ首・のっぺらぼうの4体に更新。
-
-
-## Language switching
-- 日本語 / English 切替対応
-- `localStorage` の `yoCreateLanguage` に保存し、妖怪診断と共有
-- 再訪時は最後に選択した言語で表示
+## 言語
+ポータルの言語設定はこれまで通り `yoCreateLanguage` で保持します。第一段階の記事本文は日本語を正式版とし、英語表示時は Japanese Articles と明示します。
